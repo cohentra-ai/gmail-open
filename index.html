@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Open in Gmail</title>
+<style>
+  body { font: 17px -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh;
+         display: grid; place-content: center; gap: 16px; text-align: center; }
+  a { color: #1a73e8; text-decoration: none; }
+  #app { background: #1a73e8; color: #fff; padding: 12px 24px; border-radius: 24px; }
+</style>
+<a id="app" href="googlegmail://">Open in Gmail</a>
+<a id="web" href="https://mail.google.com/">Open on the web</a>
+<script>
+  // Hands a thread over to the Gmail app: #t=<thread id>&a=<account number in the app>.
+  // The fragment never reaches the server.
+  var p = new URLSearchParams(location.hash.slice(1));
+  var t = p.get("t") || "", a = p.get("a") || "1";
+  if (/^[0-9a-f]{8,24}$/.test(t) && /^[1-9]$/.test(a)) {
+    var app = "googlegmail:///cv=" + t + "/accountId=" + a + "&create-new-tab";
+    document.getElementById("app").href = app;
+    document.getElementById("web").href = "https://mail.google.com/mail/u/" + (a - 1) + "/#all/" + t;
+    location.href = app;
+  }
+</script>
+</html>
